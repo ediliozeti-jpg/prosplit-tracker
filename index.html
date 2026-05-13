@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>PRO SPLIT TRACKER</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e63946;--blue:#2563eb;--gold:#d97706;--green:#22c55e;--bg:#0a0a0f;--bg2:#0d0d18;--bg3:#10101a;--bg4:#1a1a24;--border:#1e1e2e;--text:#e8e8f0;--text3:#556;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow Condensed',sans-serif;min-height:100vh;}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;}
+#header{background:var(--bg2);border-bottom:1px solid #1a1a2e;padding:0 16px;position:sticky;top:0;z-index:100;}
+.hinner{max-width:480px;margin:0 auto;}
+.htop{display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px;color:#fff;line-height:1;}
+.logosub{font-size:11px;color:var(--red);letter-spacing:3px;font-weight:700;margin-top:2px;}
+.wbtns{display:flex;gap:4px;}
+.wbtn{width:28px;height:28px;border-radius:6px;background:var(--bg4);color:#555;font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:13px;border:none;cursor:pointer;}
+.wbtn.an{background:var(--red);color:#fff;}
+.wbtn.ad{background:var(--gold);color:#fff;}
+.pbadge{display:flex;align-items:center;gap:8px;padding-bottom:10px;}
+.pill{border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:1.5px;}
+.pn{background:rgba(230,57,70,.12);border:1px solid rgba(230,57,70,.2);color:var(--red);}
+.pd{background:rgba(217,119,6,.15);border:1px solid rgba(217,119,6,.2);color:var(--gold);}
+.nav{display:flex;}
+.nbtn{background:transparent;padding:8px 12px;color:#555;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;border:none;border-bottom:2px solid transparent;cursor:pointer;}
+.nbtn.active{color:var(--text);border-bottom-color:var(--red);}
+.tgbar{background:#0d0d18;border-bottom:1px solid #1a1a2e;padding:8px 16px;}
+.tgbar-inner{max-width:480px;margin:0 auto;display:flex;gap:8px;align-items:center;}
+.tglbl{font-size:11px;color:#555;font-weight:700;flex:1;display:flex;align-items:center;gap:6px;}
+.tgdot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px rgba(34,197,94,.5);}
+.tbtn{border:none;border-radius:8px;padding:7px 14px;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;cursor:pointer;}
+.tbtn-save{background:rgba(34,197,94,.15);color:#22c55e;border:1px solid rgba(34,197,94,.3);}
+.tbtn-load{background:rgba(37,99,235,.15);color:#60a5fa;border:1px solid rgba(37,99,235,.3);}
+#main{max-width:480px;margin:0 auto;padding:0 16px 80px;}
+.view{display:none;padding-top:16px;}
+.view.visible{display:block;}
+.slabel{font-size:12px;color:#555;letter-spacing:2px;font-weight:700;margin-bottom:12px;}
+.dcard{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;border-left-width:3px;}
+.dicon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.dmeta{margin-left:12px;}
+.dtop{display:flex;align-items:center;gap:8px;}
+.dtype{font-size:11px;font-weight:800;letter-spacing:2px;}
+.dnum{font-size:11px;color:#444;}
+.dtitle{font-size:15px;font-weight:700;margin-top:1px;}
+.dexc{font-size:11px;color:#555;margin-top:2px;font-family:'Barlow',sans-serif;}
+.darr{color:#333;font-size:20px;}
+.donelbl{font-size:10px;font-weight:800;color:var(--green);}
+.back{background:transparent;color:#666;font-size:12px;font-weight:700;border:none;cursor:pointer;padding:8px 0;margin-bottom:8px;display:block;}
+.dhead{border-radius:12px;padding:16px;margin-bottom:16px;}
+.dhead-in{display:flex;align-items:center;gap:10px;}
+.demoji{font-size:28px;}
+.dlbig{font-size:11px;font-weight:800;letter-spacing:2.5px;}
+.dtbig{font-size:20px;font-weight:900;color:#eef;margin-top:2px;}
+.dlnote{margin-top:10px;background:rgba(217,119,6,.12);border:1px solid rgba(217,119,6,.2);border-radius:8px;padding:8px 12px;font-size:12px;color:var(--gold);font-weight:600;}
+.excard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px;}
+.exhead{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;}
+.exnum{font-size:11px;font-weight:800;}
+.exname{font-size:16px;font-weight:700;color:#dde;margin-top:2px;}
+.exinfo{font-size:11px;color:var(--text3);margin-top:3px;font-family:'Barlow',sans-serif;}
+.progv{font-size:12px;font-weight:800;}
+.progs{font-size:10px;color:#444;margin-top:1px;}
+.sgrid{display:grid;grid-template-columns:32px 1fr 1fr 1fr;gap:6px;margin-bottom:6px;align-items:center;}
+.clbl{font-size:10px;color:#444;font-weight:700;letter-spacing:1px;}
+.snum{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;}
+.sinput{background:var(--bg4);border:1px solid #2a2a38;border-radius:6px;color:var(--text);font-family:'Barlow',sans-serif;font-size:14px;font-weight:500;text-align:center;width:100%;padding:8px 4px;outline:none;}
+.prev{text-align:center;font-size:12px;color:#445;font-family:'Barlow',sans-serif;}
+.noteinput{width:100%;background:var(--bg2);border:1px solid #1a1a24;border-radius:6px;color:#667;font-family:'Barlow',sans-serif;font-size:12px;padding:7px 10px;outline:none;margin-top:4px;}
+.cbtn{width:100%;margin-top:8px;border:none;border-radius:12px;padding:15px;font-size:15px;font-weight:900;letter-spacing:2.5px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;}
+.restcard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:20px;}
+.resta{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1a1a2e;}
+.resta:last-of-type{border-bottom:none;}
+.restdot{width:8px;height:8px;border-radius:50%;background:#6b7280;flex-shrink:0;}
+.resttxt{font-size:15px;font-weight:600;}
+.pcard{border-radius:12px;padding:16px;margin-bottom:10px;border:1px solid var(--border);background:var(--bg3);}
+.pcard.cn{background:rgba(230,57,70,.07);border-color:rgba(230,57,70,.35);}
+.pcard.cd{background:rgba(217,119,6,.08);border-color:rgba(217,119,6,.35);}
+.ptop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.picon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;}
+.pwn{font-size:15px;font-weight:800;color:#dde;}
+.pfoc{font-size:11px;font-weight:600;margin-top:2px;}
+.nowtag{border-radius:4px;padding:3px 8px;font-size:10px;font-weight:800;}
+.irow{display:flex;justify-content:space-between;margin-bottom:5px;}
+.ikey{font-size:11px;color:var(--text3);font-weight:700;}
+.ival{font-size:12px;font-weight:800;}
+.ibg{height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;margin-bottom:10px;}
+.ifill{height:100%;border-radius:3px;}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pstat{background:var(--bg2);border-radius:8px;padding:8px 10px;}
+.psk{font-size:10px;color:#445;font-weight:700;}
+.psv{font-size:13px;font-weight:700;color:#bbc;margin-top:3px;font-family:'Barlow',sans-serif;}
+.dlinfo{margin-top:10px;background:rgba(217,119,6,.1);border-radius:8px;padding:10px 12px;font-size:12px;color:#d9920a;line-height:1.6;}
+.cyclecard{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:8px;}
+.cycletxt{font-size:13px;color:#778;font-family:'Barlow',sans-serif;line-height:1.7;}
+#modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;align-items:center;justify-content:center;padding:20px;}
+#modal.show{display:flex;}
+.modal-box{background:#0d0d18;border:1px solid #2a2a38;border-radius:16px;padding:20px;width:100%;max-width:420px;}
+.modal-title{font-size:16px;font-weight:800;color:#eef;margin-bottom:8px;}
+.modal-sub{font-size:12px;color:#556;font-family:'Barlow',sans-serif;margin-bottom:14px;line-height:1.6;}
+.modal-input{width:100%;background:#1a1a24;border:1px solid #2a2a38;border-radius:8px;color:#eef;font-family:'Barlow',sans-serif;font-size:14px;padding:10px 12px;outline:none;margin-bottom:12px;}
+.modal-btns{display:flex;gap:8px;}
+.mbtn{flex:1;border:none;border-radius:8px;padding:12px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;cursor:pointer;}
+.mbtn-ok{background:var(--blue);color:#fff;}
+.mbtn-cancel{background:#1a1a24;color:#556;}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(60px);border-radius:10px;padding:10px 20px;font-size:14px;font-weight:800;z-index:999;transition:transform .3s ease;pointer-events:none;white-space:nowrap;max-width:90vw;text-align:center;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+#toast.ok{background:#22c55e;color:#fff;}
+#toast.err{background:#e63946;color:#fff;}
+#toast.warn{background:#d97706;color:#fff;}
+</style>
+</head>
+<body>
+<div id="header"><div class="hinner"><div class="htop"><div><div class="logo">PRO SPLIT</div><div class="logosub">TRACKER</div></div><div><div style="font-size:11px;color:#666;text-align:right;margin-bottom:4px">НЕДЕЛЯ</div><div class="wbtns" id="weekBtns"></div></div></div><div class="pbadge"><div class="pill" id="pbadge"></div><div style="font-size:11px;color:#555;font-weight:600" id="pinfo"></div></div><div class="nav"><button class="nbtn active" onclick="showView('week',this)">ПЛАН</button><button class="nbtn" onclick="showView('stats',this)">ПРОГРЕСС</button><button class="nbtn" onclick="showView('period',this)">ПЕРИОДИЗАЦИЯ</button></div></div></div>
+<div class="tgbar"><div class="tgbar-inner"><div class="tglbl"><div class="tgdot"></div><span>Telegram</span></div><button class="tbtn tbtn-save" onclick="tgSave()" id="btnSave">💾 СОХРАНИТЬ</button><button class="tbtn tbtn-load" onclick="showLoadModal()">📥 ЗАГРУЗИТЬ</button></div></div>
+<div id="main"><div id="view-week" class="view visible"></div><div id="view-day" class="view"></div><div id="view-stats" class="view"></div><div id="view-period" class="view"></div></div>
+<div id="modal"><div class="modal-box"><div class="modal-title">📥 Загрузить данные</div><div class="modal-sub">Вставь текст из Telegram (начинается с PROSPLIT_DATA:)</div><textarea class="modal-input" id="modalInput" rows="5" placeholder="PROSPLIT_DATA:{...}"></textarea><div class="modal-btns"><button class="mbtn mbtn-cancel" onclick="hideModal()">ОТМЕНА</button><button class="mbtn mbtn-ok" onclick="tgLoad()">ЗАГРУЗИТЬ</button></div></div></div>
+<div id="toast"></div>
+<script>
+const TOKEN='8742205938:AAGBhyp9BUqquepi31RlnJ0yS6ZaSXKBCfY';
+const CHAT_ID='1286797960';
+const PLAN=[{id:1,type:'heavy',color:'#e63946',label:'HEAVY',title:'ГРУДЬ + ДЕЛЬТА + ТРИЦЕПС',emoji:'🔴',exercises:[{id:'1-1',name:'Жим в Смите 30–45°',sets:4,reps:'4–6'},{id:'1-2',name:'Жим в хаммере',sets:3,reps:'6–8'},{id:'1-3',name:'Брусья с весом',sets:3,reps:'6–8'},{id:'1-4',name:'Жим гантелей сидя',sets:3,reps:'5–7'},{id:'1-5',name:'Отведения в стороны',sets:3,reps:'10–12'},{id:'1-6',name:'Жим узким / разгибание из-за головы',sets:3,reps:'6–8'}]},{id:2,type:'heavy',color:'#2563eb',label:'HEAVY',title:'СПИНА + БИЦЕПС + ТРАПЕЦИЯ',emoji:'🔵',exercises:[{id:'2-1',name:'Подтягивания широким',sets:4,reps:'6–10'},{id:'2-2',name:'Тяга штанги к поясу',sets:4,reps:'5–7'},{id:'2-3',name:'Тяга блока узким',sets:3,reps:'8–10'},{id:'2-4',name:'Hammer обратным хватом',sets:3,reps:'8–10'},{id:'2-5',name:'Шраги в Смите',sets:4,reps:'8–10'},{id:'2-6',name:'Бицепс гантели',sets:3,reps:'6–8'},{id:'2-7',name:'Бицепс кроссовер',sets:3,reps:'10–12'}]},{id:3,type:'heavy',color:'#e63946',label:'HEAVY',title:'НОГИ — КВАДРИЦЕПС',emoji:'🔴',exercises:[{id:'3-1',name:'Присед (пятки приподняты)',sets:4,reps:'4–6'},{id:'3-2',name:'Жим ногами',sets:3,reps:'6–8'},{id:'3-3',name:'Болгарские в Смите',sets:3,reps:'8–10'},{id:'3-4',name:'Румынка 1 нога в Смите',sets:3,reps:'8–10'},{id:'3-5',name:'Разгибания + дроп',sets:3,reps:'10–12'},{id:'3-6',name:'Икры стоя',sets:4,reps:'8–10'}]},{id:4,type:'rest',color:'#6b7280',label:'REST',title:'ВОССТАНОВЛЕНИЕ',emoji:'⚪',exercises:[],rest:['LISS 40–60 мин','Позинг (обязательно)','Вакуум']},{id:5,type:'pump',color:'#d97706',label:'PUMP',title:'ГРУДЬ + ДЕЛЬТА + ТРИЦЕПС',emoji:'🟡',exercises:[{id:'5-1',name:'Жим в Смите лёгкий',sets:3,reps:'12–15'},{id:'5-2',name:'Разводка в кроссовере',sets:3,reps:'12–15'},{id:'5-3',name:'Брусья без веса',sets:3,reps:'12–15'},{id:'5-4',name:'Средняя дельта',sets:3,reps:'12–15'},{id:'5-5',name:'Задняя дельта',sets:3,reps:'12–15'},{id:'5-6',name:'Трицепс суперсет',sets:3,reps:'12–15'}]},{id:6,type:'pump',color:'#2563eb',label:'PUMP',title:'СПИНА + БИЦЕПС + ТРАПЕЦИЯ',emoji:'🔵',exercises:[{id:'6-1',name:'Тяга блока узким',sets:3,reps:'12–15'},{id:'6-2',name:'Single-arm Hammer',sets:3,reps:'12–15'},{id:'6-3',name:'Wide cable row',sets:3,reps:'12–15'},{id:'6-4',name:'Тяга грудью',sets:3,reps:'12–15'},{id:'6-5',name:'Шраги',sets:3,reps:'12–15'},{id:'6-6',name:'Бицепс гантели',sets:3,reps:'10–12'},{id:'6-7',name:'Бицепс кроссовер',sets:3,reps:'12–15'}]},{id:7,type:'pump',color:'#d97706',label:'PUMP',title:'НОГИ — ЗАДНЯЯ + ДЕТАЛИЗАЦИЯ',emoji:'🟡',exercises:[{id:'7-1',name:'Сгибания лёжа',sets:4,reps:'12–15'},{id:'7-2',name:'Румынка',sets:3,reps:'10–12'},{id:'7-3',name:'Сгибания сидя',sets:3,reps:'12–15'},{id:'7-4',name:'Sissy squat',sets:3,reps:'12–15'},{id:'7-5',name:'Жим ногами',sets:3,reps:'15–20'},{id:'7-6',name:'Икры стоя',sets:3,reps:'12–15'},{id:'7-7',name:'Икры сидя',sets:3,reps:'12–15'}]}];
+const PERIODS=[{week:1,label:'Неделя 1',intensity:75,volume:'Умеренный',focus:'Адаптация',deload:false},{week:2,label:'Неделя 2',intensity:82,volume:'Средний',focus:'Прогрессия',deload:false},{week:3,label:'Неделя 3',intensity:90,volume:'Высокий',focus:'Пик нагрузки',deload:false},{week:4,label:'Неделя 4',intensity:60,volume:'Низкий',focus:'Восстановление',deload:true}];
+let DB={logs:{},currentWeek:1};
+function lk(w,d,e,s){return `w${w}_d${d}_e${e}_s${s}`;}
+function gl(w,d,e,s){return DB.logs[lk(w,d,e,s)]||{};}
+function sl(w,d,e,s,f,v){const k=lk(w,d,e,s);if(!DB.logs[k])DB.logs[k]={};DB.logs[k][f]=v;}
+function isDone(w,d){return !!DB.logs[`w${w}_d${d}_done`];}
+function markDone(w,d){DB.logs[`w${w}_d${d}_done`]=true;}
+async function tgSave(){const btn=document.getElementById('btnSave');btn.disabled=true;btn.textContent='⏳...';try{const d=new Date();const msg=`💾 PRO SPLIT BACKUP\n📅 ${d.toLocaleDateString('ru-RU')} ${d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}\n\nPROSPLIT_DATA:${JSON.stringify(DB)}`;const r=await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CHAT_ID,text:msg})});const data=await r.json();if(data.ok)showToast('✅ Salvat în Telegram!','ok');else showToast('❌ '+data.description,'err');}catch(e){showToast('❌ Eroare conexiune','err');}btn.disabled=false;btn.textContent='💾 СОХРАНИТЬ';}
+function showLoadModal(){document.getElementById('modalInput').value='';document.getElementById('modal').classList.add('show');}
+function hideModal(){document.getElementById('modal').classList.remove('show');}
+function tgLoad(){const raw=document.getElementById('modalInput').value.trim();const idx=raw.indexOf('PROSPLIT_DATA:');if(idx===-1){showToast('⚠️ Nu găsesc datele','warn');return;}try{const parsed=JSON.parse(raw.substring(idx+14));if(parsed.logs){DB=parsed;hideModal();renderAll();showToast('✅ Date încărcate!','ok');}else showToast('⚠️ Date invalide','warn');}catch{showToast('⚠️ Eroare parsare','warn');}}
+function calcProg(w,dayId,exId,sets){if(w<=1)return null;let pt=0,ct=0,n=0;for(let s=0;s<sets;s++){const c=gl(w,dayId,exId,s),p=gl(w-1,dayId,exId,s);if(c.weight&&p.weight){ct+=parseFloat(c.weight);pt+=parseFloat(p.weight);n++;}}if(!n)return null;return((ct-pt)/pt*100).toFixed(1);}
+function renderHeader(){const w=DB.currentWeek;const p=PERIODS.find(x=>x.week===w);document.getElementById('weekBtns').innerHTML=PERIODS.map(p2=>`<button class="wbtn ${w===p2.week?(p2.deload?'ad':'an'):''}" onclick="setWeek(${p2.week})">${p2.week}</button>`).join('');const b=document.getElementById('pbadge');b.className='pill '+(p.deload?'pd':'pn');b.textContent=p.deload?'🔄 DELOAD':`⚡ НЕДЕЛЯ ${p.week}`;document.getElementById('pinfo').textContent=`${p.focus} · ${p.intensity}%`;}
+function renderWeek(){const w=DB.currentWeek;let h=`<div class="slabel">НЕДЕЛЬНЫЙ СПЛИТ</div>`;PLAN.forEach(d=>{const done=isDone(w,d.id);h+=`<div class="dcard" style="border-left-color:${d.color};border-color:${done?d.color+'44':'var(--border)'};background:${done?'#111820':'var(--bg3)'};opacity:${done?.7:1}" onclick="openDay(${d.id})"><div style="display:flex;align-items:center;flex:1"><div class="dicon" style="background:${d.color}18">${d.emoji}</div><div class="dmeta"><div class="dtop"><span class="dtype" style="color:${d.color}">${d.label}</span><span class="dnum">· ДЕНЬ ${d.id}</span></div><div class="dtitle" style="color:${done?'#667':'#dde'}">${d.title}</div>${d.type!=='rest'?`<div class="dexc">${d.exercises.length} упражнений</div>`:''}</div></div><div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">${done?'<div class="donelbl">✓ DONE</div>':''}<div class="darr">›</div></div></div>`;});document.getElementById('view-week').innerHTML=h;}
+function openDay(dayId){const d=PLAN.find(x=>x.id===dayId);const w=DB.currentWeek;const p=PERIODS.find(x=>x.week===w);let h=`<button class="back" onclick="closeDay()">← НАЗАД</button><div class="dhead" style="background:linear-gradient(135deg,${d.color}18,#0d0d18);border:1px solid ${d.color}33"><div class="dhead-in"><span class="demoji">${d.emoji}</span><div><div class="dlbig" style="color:${d.color}">${d.label} · ДЕНЬ ${d.id}</div><div class="dtbig">${d.title}</div></div></div>${p.deload?`<div class="dlnote">🔄 DELOAD: используй 50–60% от рабочих весов</div>`:''}</div>`;if(d.type==='rest'){h+=`<div class="restcard"><div class="slabel">АКТИВНОСТИ ДНЯ</div>`;d.rest.forEach(a=>{h+=`<div class="resta"><div class="restdot"></div><div class="resttxt">${a}</div></div>`;});h+=`<button class="cbtn" style="background:#22c55e;color:#fff;margin-top:20px" onclick="completeDay(${d.id})">✓ ДЕНЬ ЗАВЕРШЁН</button></div>`;}else{d.exercises.forEach((ex,ei)=>{const prog=calcProg(w,d.id,ex.id,ex.sets);h+=`<div class="excard"><div class="exhead"><div><div class="exnum" style="color:${d.color}">#${ei+1}</div><div class="exname">${ex.name}</div><div class="exinfo">${ex.sets} подхода · ${ex.reps} повт.</div></div>${prog!==null?`<div style="text-align:right"><div class="progv" style="color:${parseFloat(prog)>=0?'#22c55e':'#ef4444'}">${parseFloat(prog)>=0?'▲':'▼'} ${Math.abs(prog)}%</div><div class="progs">vs пр. нед.</div></div>`:''}</div><div class="sgrid"><div class="clbl">СЕТ</div><div class="clbl">КГ</div><div class="clbl">ПОВТ.</div><div class="clbl">ПРЕД.</div></div>`;for(let s=0;s<ex.sets;s++){const log=gl(w,d.id,ex.id,s);const prev=w>1?gl(w-1,d.id,ex.id,s):null;const f=!!log.weight;h+=`<div class="sgrid"><div class="snum" style="background:${f?d.color+'25':'var(--bg4)'};color:${f?d.color:'#444'}">${s+1}</div><input type="number" class="sinput" placeholder="–" value="${log.weight||''}" style="${f?`border-color:${d.color}55`:''}" onchange="sl(${w},${d.id},'${ex.id}',${s},'weight',this.value);updateS(this,'${d.color}')"><input type="number" class="sinput" placeholder="–" value="${log.reps||''}" onchange="sl(${w},${d.id},'${ex.id}',${s},'reps',this.value)"><div class="prev">${prev&&prev.weight?`${prev.weight}×${prev.reps||'?'}`:'—'}</div></div>`;}const note=gl(w,d.id,ex.id,99);h+=`<input type="text" class="noteinput" placeholder="Заметка..." value="${(note.note||'').replace(/"/g,'&quot;')}" onchange="sl(${w},${d.id},'${ex.id}',99,'note',this.value)"></div>`;});h+=`<button class="cbtn" style="background:linear-gradient(135deg,${d.color},${d.color}bb);color:#fff" onclick="completeDay(${d.id})">✓ ДЕНЬ ЗАВЕРШЁН</button>`;}document.getElementById('view-day').innerHTML=h;showViewEl('day');}
+function updateS(input,color){const g=input.closest('.sgrid');const s=g.querySelector('.snum');const f=!!input.value;s.style.background=f?color+'25':'var(--bg4)';s.style.color=f?color:'#444';input.style.borderColor=f?color+'55':'';}
+function closeDay(){showViewEl('week');renderWeek();}
+function completeDay(dayId){markDone(DB.currentWeek,dayId);showToast('✅ Завершён! Нажми 💾','ok');setTimeout(()=>closeDay(),900);}
+function renderStats(){const w=DB.currentWeek;let hasAny=false;let h=`<div class="slabel">ПРОГРЕСС ПО НЕДЕЛЯМ</div>`;PLAN.filter(d=>d.type!=='rest').forEach(d=>{let dh='';d.exercises.forEach(ex=>{const wv=PERIODS.map(p2=>{let t=0,c=0;for(let s=0;s<ex.sets;s++){const l=gl(p2.week,d.id,ex.id,s);if(l.weight){t+=parseFloat(l.weight);c++;}}return c?(t/c).toFixed(1):null;});if(!wv.some(v=>v))return;hasAny=true;const mx=Math.max(...wv.filter(Boolean).map(Number));const bars=wv.map((v,i)=>{const p2=PERIODS[i];const bh=v?Math.round((parseFloat(v)/mx)*48):4;const bg=p2.deload?'#d97706':(v?d.color:'#1e1e2e');return `<div style="text-align:center"><div style="display:flex;align-items:flex-end;justify-content:center;height:52px;margin-bottom:4px"><div style="width:28px;height:${bh}px;border-radius:4px 4px 0 0;background:${bg};position:relative">${v?`<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:9px;color:#888;white-space:nowrap">${v}</div>`:''}</div></div><div style="font-size:9px;font-weight:700;color:${p2.deload?'#d97706':'#445'}">${p2.deload?'DL':'Н'+p2.week}</div></div>`;}).join('');dh+=`<div style="background:var(--bg3);border:1px solid #1a1a24;border-radius:10px;padding:12px;margin-bottom:8px"><div style="font-size:13px;font-weight:700;color:#ccd;margin-bottom:10px">${ex.name}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${bars}</div></div>`;});if(dh)h+=`<div style="margin-bottom:20px"><div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span>${d.emoji}</span><span style="font-size:14px;font-weight:800;color:${d.color}">ДЕНЬ ${d.id} — ${d.title}</span></div>${dh}</div>`;});if(!hasAny)h+=`<div style="text-align:center;padding:40px;color:#444"><div style="font-size:32px;margin-bottom:12px">📊</div><div style="font-size:14px;font-weight:600">Начни записывать веса</div></div>`;document.getElementById('view-stats').innerHTML=h;}
+function renderPeriod(){const w=DB.currentWeek;let h=`<div class="slabel">СИСТЕМА ПЕРИОДИЗАЦИИ</div>`;PERIODS.forEach(p=>{const ic=p.week===w;h+=`<div class="pcard ${ic?(p.deload?'cd':'cn'):''}"><div class="ptop"><div style="display:flex;align-items:center;gap:10px"><div class="picon" style="background:${p.deload?'rgba(217,119,6,.15)':'rgba(230,57,70,.15)'};color:${p.deload?'#d97706':'#e63946'}">${p.deload?'🔄':p.week}</div><div><div class="pwn">${p.label}</div><div class="pfoc" style="color:${p.deload?'#d97706':'#888'}">${p.focus}</div></div></div>${ic?`<div class="nowtag" style="background:${p.deload?'#d97706':'#e63946'};color:#fff">СЕЙЧАС</div>`:''}</div><div class="irow"><span class="ikey">ИНТЕНСИВНОСТЬ</span><span class="ival" style="color:${p.deload?'#d97706':'#e63946'}">${p.intensity}%</span></div><div class="ibg"><div class="ifill" style="width:${p.intensity}%;background:${p.deload?'linear-gradient(90deg,#d97706,#f59e0b)':'linear-gradient(90deg,#e63946,#ff6b6b)'}"></div></div><div class="pgrid"><div class="pstat"><div class="psk">ОБЪЁМ</div><div class="psv">${p.volume}</div></div><div class="pstat"><div class="psk">НАГРУЗКА</div><div class="psv">${p.deload?'50–60% макс.':p.intensity+'% от 1ПМ'}</div></div></div>${p.deload?`<div class="dlinfo">🔄 Снизь веса на 40%, сокращай подходы.</div>`:''}</div>`;});h+=`<div class="cyclecard"><div class="slabel">КАК РАБОТАЕТ ЦИКЛ</div><div class="cycletxt"><span style="color:#e63946;font-weight:700">Нед.1</span> 75% → <span style="color:#e63946;font-weight:700">Нед.2</span> 82% → <span style="color:#e63946;font-weight:700">Нед.3</span> 90% → <span style="color:#d97706;font-weight:700">Нед.4</span> DELOAD → 🔁</div></div>`;document.getElementById('view-period').innerHTML=h;}
+let curView='week';
+function showViewEl(n){document.querySelectorAll('.view').forEach(v=>v.classList.remove('visible'));document.getElementById('view-'+n).classList.add('visible');curView=n;}
+function showView(n,btn){document.querySelectorAll('.nbtn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');showViewEl(n);if(n==='week')renderWeek();if(n==='stats')renderStats();if(n==='period')renderPeriod();}
+function setWeek(w){DB.currentWeek=w;renderAll();}
+function renderAll(){renderHeader();if(curView==='week')renderWeek();if(curView==='stats')renderStats();if(curView==='period')renderPeriod();}
+let toastT;
+function showToast(msg,type='ok'){const t=document.getElementById('toast');t.textContent=msg;t.className=`show ${type}`;clearTimeout(toastT);toastT=setTimeout(()=>t.className='',3500);}
+renderHeader();renderWeek();
+</script>
+</body>
+</html>
